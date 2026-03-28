@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cierre Unidad 4 - Reflexión Final</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Permanent+Marker&display=swap');
+        
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background-color: #f0f2f5;
+        }
+
+        .post-it {
+            font-family: 'Outfit', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+        }
+        .post-it:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            box-shadow: 10px 10px 25px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+
+        @keyframes confetti {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            animation: confetti 4s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .roadmap-node {
+            transition: all 0.3s ease;
+        }
+        .roadmap-node:hover {
+            background-color: #4f46e5;
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        @keyframes achievement-pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-pop {
+            animation: achievement-pop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-slate-800 overflow-x-hidden">
+
+    <!-- Confetti Container -->
+    <div id="confetti-wrapper"></div>
+
+    <!-- Header Section -->
+    <header class="relative py-20 px-6 text-center overflow-hidden">
+        <div class="max-w-4xl mx-auto animate-pop">
+            <div class="inline-block p-4 bg-indigo-100 rounded-full mb-6">
+                <i data-lucide="trophy" class="w-16 h-16 text-indigo-600"></i>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-black text-slate-900 tracking-tight mb-4">
+                ¡Completaste la <span class="text-indigo-600">Unidad 4</span>!
+            </h1>
+            <p class="text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed">
+                Has recorrido el camino de la administración moderna. Ahora posees las herramientas para transformar visiones en realidades competitivas y sostenibles.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 pb-24">
+        
+        <!-- REFLECTION SECTION: POST-ITS -->
+        <section class="mb-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800">Muro de Reflexión Estratégica</h2>
+                <p class="text-slate-500 mt-2">Conecta las herramientas con tu propia visión de negocio.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
+                <!-- Post-it 1 -->
+                <div class="post-it bg-yellow-100 p-8 rounded-sm rotate-1 flex flex-col min-h-[300px] border-t-8 border-yellow-200">
+                    <div class="mb-4 text-yellow-600">
+                        <i data-lucide="zap"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-4">¿Qué tendencia aplicaría primero en mi emprendimiento?</h3>
+                    <textarea class="flex-grow bg-transparent border-none focus:ring-0 text-slate-700 resize-none italic placeholder:text-yellow-400" placeholder="Escribe aquí tu reflexión..."></textarea>
+                    <p class="text-[10px] uppercase font-bold text-yellow-500 mt-4 tracking-widest">Prioridad Estratégica</p>
+                </div>
+
+                <!-- Post-it 2 -->
+                <div class="post-it bg-blue-100 p-8 rounded-sm -rotate-2 flex flex-col min-h-[300px] border-t-8 border-blue-200">
+                    <div class="mb-4 text-blue-600">
+                        <i data-lucide="lightbulb"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-4">Un concepto que cambió mi visión del negocio</h3>
+                    <textarea class="flex-grow bg-transparent border-none focus:ring-0 text-slate-700 resize-none italic placeholder:text-blue-400" placeholder="Escribe aquí tu reflexión..."></textarea>
+                    <p class="text-[10px] uppercase font-bold text-blue-500 mt-4 tracking-widest">Cambio de Paradigma</p>
+                </div>
+
+                <!-- Post-it 3 -->
+                <div class="post-it bg-emerald-100 p-8 rounded-sm rotate-2 flex flex-col min-h-[300px] border-t-8 border-emerald-200">
+                    <div class="mb-4 text-emerald-600">
+                        <i data-lucide="globe"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-4">¿Cómo prepararé mi empresa para el mundo globalizado?</h3>
+                    <textarea class="flex-grow bg-transparent border-none focus:ring-0 text-slate-700 resize-none italic placeholder:text-emerald-400" placeholder="Escribe aquí tu reflexión..."></textarea>
+                    <p class="text-[10px] uppercase font-bold text-emerald-500 mt-4 tracking-widest">Visión Global</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <button onclick="saveReflections()" class="px-8 py-3 bg-indigo-600 text-white font-bold rounded-full shadow-lg hover:bg-indigo-700 transition-all flex items-center gap-2 mx-auto">
+                    <i data-lucide="save" class="w-4 h-4"></i> Guardar mi Visión
+                </button>
+            </div>
+        </section>
+
+        <!-- ROADMAP SECTION: 16 NODES -->
+        <section class="bg-white rounded-[3rem] p-10 md:p-16 shadow-xl border border-slate-100 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500"></div>
+            
+            <div class="mb-16 text-center">
+                <h2 class="text-4xl font-extrabold text-slate-900">Mapa de Ruta del Módulo</h2>
+                <p class="text-slate-500 mt-3">Repaso visual de los 16 pilares de la administración moderna.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 relative" id="roadmap-container">
+                <!-- Nodes generated by JS -->
+            </div>
+
+            <!-- Decorative connection line for large screens -->
+            <div class="hidden lg:block absolute top-[55%] left-20 right-20 h-0.5 border-t border-dashed border-slate-200 -z-0"></div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-white py-20 px-6 text-center">
+        <div class="max-w-2xl mx-auto">
+            <i data-lucide="check-circle" class="w-12 h-12 text-emerald-400 mx-auto mb-6"></i>
+            <h4 class="text-2xl font-bold mb-4">¡Listo para liderar!</h4>
+            <p class="text-slate-400 leading-relaxed italic mb-10">
+                "La administración no es solo un conjunto de técnicas, es la capacidad de inspirar el cambio y proteger el futuro en un mundo que nunca deja de girar."
+            </p>
+            <div class="flex justify-center gap-4">
+                <div class="p-3 bg-slate-800 rounded-xl border border-slate-700">
+                    <p class="text-[10px] font-bold text-indigo-400 uppercase tracking-widest">Unidad 4 Finalizada</p>
+                </div>
+                <div class="p-3 bg-slate-800 rounded-xl border border-slate-700">
+                    <p class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest">Competencias Globales</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 16 Nodes of the Module
+        const nodes = [
+            { name: "Globalización", icon: "globe" },
+            { name: "Competitividad", icon: "trending-up" },
+            { name: "Reingeniería", icon: "zap" },
+            { name: "Outsourcing", icon: "share-2" },
+            { name: "Benchmarking", icon: "bar-chart" },
+            { name: "Empowerment", icon: "users" },
+            { name: "Just in Time", icon: "clock" },
+            { name: "Kaizen", icon: "refresh-cw" },
+            { name: "Downsizing", icon: "minimize-2" },
+            { name: "Outplacement", icon: "user-plus" },
+            { name: "Sustentabilidad", icon: "leaf" },
+            { name: "Diversidad", icon: "smile" },
+            { name: "Gestión Estrés", icon: "wind" },
+            { name: "Admin. Participativa", icon: "handshake" },
+            { name: "Aprendizaje Org.", icon: "book-open" },
+            { name: "Visión de Futuro", icon: "eye" }
+        ];
+
+        function createConfetti() {
+            const wrapper = document.getElementById('confetti-wrapper');
+            const colors = ['#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#ec4899'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetto = document.createElement('div');
+                confetto.className = 'confetti';
+                confetto.style.left = Math.random() * 100 + 'vw';
+                confetto.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetto.style.animationDelay = Math.random() * 4 + 's';
+                confetto.style.width = Math.random() * 8 + 5 + 'px';
+                confetto.style.height = confetto.style.width;
+                wrapper.appendChild(confetto);
+            }
+        }
+
+        function renderRoadmap() {
+            const container = document.getElementById('roadmap-container');
+            nodes.forEach((node, idx) => {
+                const div = document.createElement('div');
+                div.className = "roadmap-node bg-slate-50 p-6 rounded-2xl border border-slate-100 flex flex-col items-center text-center shadow-sm z-10 animate-fade-in";
+                div.style.animationDelay = (idx * 0.1) + 's';
+                div.innerHTML = `
+                    <div class="mb-3 text-indigo-500">
+                        <i data-lucide="${node.icon}" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700 tracking-tight">${node.name}</span>
+                    <span class="mt-2 text-[8px] font-black text-slate-300 uppercase">${(idx + 1).toString().padStart(2, '0')}</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function saveReflections() {
+            // Mock save animation
+            const btn = event.currentTarget;
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<i data-lucide="loader" class="w-4 h-4 animate-spin"></i> Guardando...';
+            lucide.createIcons();
+
+            setTimeout(() => {
+                btn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> ¡Reflexiones Guardadas!';
+                btn.classList.replace('bg-indigo-600', 'bg-emerald-600');
+                lucide.createIcons();
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                    btn.classList.replace('bg-emerald-600', 'bg-indigo-600');
+                    lucide.createIcons();
+                }, 3000);
+            }, 1500);
+        }
+
+        window.onload = () => {
+            createConfetti();
+            renderRoadmap();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
